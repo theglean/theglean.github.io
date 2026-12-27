@@ -350,6 +350,19 @@
       footer a { padding: 0.35rem 0; display: inline-block; }
 
       /* Content is always visible on load — no scroll-reveal hiding. */
+    
+      /* V.I.A. gate */
+      .via-gate { max-width: 34rem; }
+      .via-gate label { display: block; font-weight: 700; margin-bottom: 0.5rem; }
+      .via-gate-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+      .via-gate input {
+        flex: 1 1 14rem; min-height: 3rem; padding: 0.7rem 1rem;
+        border: 2px solid var(--line); border-radius: 999px;
+        background: var(--bg); color: var(--ink); font-size: 1rem;
+      }
+      .via-gate input:focus { outline: 3px solid var(--sky); outline-offset: 2px; }
+      .via-msg { min-height: 1.6rem; margin: 0.75rem 0 0; font-weight: 700; }
+      .via-help { color: var(--ink-soft); margin-top: 0.25rem; }
     </style>
   </head>
   <body>
@@ -366,6 +379,7 @@
         <nav class="nav-links" id="navLinks" aria-label="Site sections">
           <a href="#story">Our Story</a>
           <a href="#conferences">Ambassador Conferences</a>
+          <a href="#via">V.I.A. Adventures</a>
           <a href="#impact">Impact</a>
           <a href="#project">Current Project</a>
           <a href="#vision">Vision</a>
@@ -687,6 +701,38 @@
       </section>
 
       <!-- Impact -->
+      <!-- V.I.A. Adventures -->
+      <section class="via" id="via" aria-labelledby="via-h">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="kicker">V.I.A. Adventures</span>
+            <h2 id="via-h">Virtual Interactive Adventures</h2>
+            <p>
+              V.I.A. lessons take Gleaners inside real places in 360°. Students explore,
+              read the actual signs with Melina reading along, hunt for hidden questions,
+              and earn a Gleaner badge at the finish. Our first adventure walks the
+              Tulum Ruins in Mexico.
+            </p>
+            <p>
+              Adventures are for GLEAN classrooms. Teachers: enter the passcode you
+              received from GLEAN to open the tour for your students.
+            </p>
+          </div>
+          <form class="via-gate reveal" id="viaGate" autocomplete="off">
+            <label for="viaCode">Teacher passcode</label>
+            <div class="via-gate-row">
+              <input id="viaCode" name="viaCode" type="password" inputmode="text"
+                     autocapitalize="characters" spellcheck="false"
+                     placeholder="Enter passcode" aria-describedby="viaMsg">
+              <button class="btn btn-green" type="submit">Open the adventure</button>
+            </div>
+            <p class="via-msg" id="viaMsg" role="status" aria-live="polite"></p>
+            <p class="via-help">No passcode yet? Join as a teacher or email
+              <a href="mailto:asdoctry@gmail.com?subject=V.I.A.%20Adventures%20passcode">asdoctry@gmail.com</a>.</p>
+          </form>
+        </div>
+      </section>
+
       <section class="impact" id="impact" aria-labelledby="impact-h">
         <div class="wrap">
           <div class="section-head reveal">
@@ -1106,5 +1152,25 @@ document.querySelectorAll('video[data-clip]').forEach(function(video){
   });
 });
 </script>
-</body>
+    <script>
+      // V.I.A. teacher gate: passcode check, then open the tour
+      (function () {
+        var form = document.getElementById('viaGate');
+        if (!form) return;
+        var input = document.getElementById('viaCode');
+        var msg = document.getElementById('viaMsg');
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var code = (input.value || '').trim().toUpperCase();
+          if (code === 'GLEANREBORN') {
+            msg.textContent = 'Welcome, Gleaners! Opening your adventure…';
+            window.open('https://theglean.github.io/Tulum-via-tour/', '_blank', 'noopener');
+          } else {
+            msg.textContent = 'That passcode is not right. Check with your teacher or GLEAN.';
+            input.select();
+          }
+        });
+      })();
+    </script>
+  </body>
 </html>
